@@ -10,7 +10,7 @@ var bk = require('butterknife').sqlite()
 ````
 
 #### __pgsql__ 
-###### _.pgsql(dbConnectionString)
+###### _.pgsql(dbConnectionString)_
 
 Connects Butterknife to your PostgreSQL database, this is the default flavor of Butterknife, which can be changed through `config.json`.
 
