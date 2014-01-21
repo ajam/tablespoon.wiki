@@ -1,5 +1,5 @@
 * [[Installation]]
-* [[Optinal configuration]]
+* [[Optional configuration]]
 * API
     * [[Node.js]]
     * [[Command line interface]]
