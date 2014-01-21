@@ -1,5 +1,3 @@
-## Command line
-
 ````
 butterknife -i IN_FILE 
 	    -f (csv|json|tsv|psv|DELIMITER) 
