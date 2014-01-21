@@ -1,6 +1,7 @@
 ### Table creation methods
 
-#### __sqlite__ _.sqlite()_
+#### __sqlite__ 
+###### _.sqlite()_
 
 Tells Butterknife you want to create an in-memory sqlite database.
 
@@ -8,7 +9,8 @@ Tells Butterknife you want to create an in-memory sqlite database.
 var bk = require('butterknife').sqlite()
 ````
 
-#### __pgsql__ _.pgsql(dbConnectionString)
+#### __pgsql__ 
+###### _.pgsql(dbConnectionString)
 
 Connects Butterknife to your PostgreSQL database, this is the default flavor of Butterknife, which can be changed through `config.json`.
 
@@ -30,7 +32,8 @@ bk.createTable(data, 'cities', 'name TEXT, temp NUMERIC[], country TEXT', true) 
 
 ````
 
-#### __createTableCommands__ _.createTableCommands(dataobject, [tablename], [tableschema], [permanent])_
+#### __createTableCommands__ 
+###### _.createTableCommands(dataobject, [tablename], [tableschema], [permanent])_
 
 Returns a json object with two keys `create` and `insert` that contain the sql commands to make the table from your data. This method does not actually create your table. Useful if you find datatypes or create and insert statements tedious. Used internally by `.createTable`.
 
@@ -43,7 +46,8 @@ console.log(commands)
   insert: 'INSERT INTO cities (city,temp,country) VALUES (\'New York\',27.2,\'USA\'),(\'Los A\'\'ngeles\',72,\'USA\'),(\'Paris\',34,\'F"rance\'),(\'Marseille\',43,\'F\'\'rance\'),(\'Lon"don\',33,\'UK\')' }*/
 ````
 
-#### __createEmptyTable__ _.__createEmptyTable__(dataobject, [tablename], [tableschema], [permanent])_
+#### __createEmptyTable__ 
+###### _.__createEmptyTable__(dataobject, [tablename], [tableschema], [permanent])_
 
 Creates an empty table with the given data. Useful in conjunction with `insert` to make a table and then insert it with various data later.
 
@@ -53,7 +57,8 @@ Inserts a data object into an existing table.
 
 ##### Query methods
 
-#### __query__ _.query(queryString, function)_
+#### __query__ 
+###### _.query(queryString, function)_
 
 Queries the database and returns a json object with the query text and the resulting rows.
 
@@ -71,7 +76,8 @@ bk.query('SELECT * FROM cities LIMIT 2', function(result){
 })
 ````
 
-#### __query.each__ _.query.each(queryString, function)_
+#### __query.each__ 
+###### _.query.each(queryString, function)_
 
 Same as `.query` except it returns the resulting rows one by one.
 
@@ -85,7 +91,8 @@ bk.query.each('SELECT * FROM cities LIMIT 2', function(row){
 })
 ````
 
-#### __queries__ _.queries(list, function)_
+#### __queries__ 
+###### _.queries(list, function)_
 
 Takes a list of query strings, processes them synchronously and returns them in an array of objects. Each object has the same structure as the result object from `.query`
 
@@ -129,6 +136,7 @@ bk.queries(queries, function(result){
 */
 ````
 
-#### __queries.each__ _.queries.each(list, function)_
+#### __queries.each__ 
+###### _.queries.each(list, function)_
 
 The same as `.queries` except the callback is invoked after each query is finished as opposed to waiting for them all to finish.
