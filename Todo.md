@@ -1,3 +1,3 @@
-* Make `queries`, `query.each`, `queries.each` methods for SQLite.
-* Native date support, if it isn't doing that already
+* Native date support, if it isn't doing that already.
 * Tests for cli
+* Better tests once `node-postgres` improves its type support: https://github.com/ajam/butterknife/issues/1
