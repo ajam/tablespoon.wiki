@@ -20,9 +20,11 @@ If no arguments are passed to `.pgsql()`, or if the connection defaults to `pg:/
 var ts = require('tablespoon').pgsql('pg://mike:5432@localhost/tablespoon')
 ````
 
-#### __createTable__ _.createTable(dataobject, [tablename], [tableschema], [permanent])_
+#### __createTable__ _.createTable(dataobject, [tablename], [tableschema], [permanent], [skipinsert])_
 
-Syncronously creates a table in your PostgreSQL database. Optionally pass in a __tablename__ (default `ts`) or a __tableschema.__ By default, Tablespoon will attempt to read the datatypes in your object. TODO Here's a list of supported datatypes and how they are mapped to SQL datatypes. By default, Tablespoon will create a temporary table that exists only for this session. To instead create a permanent table, pass in `true` as boolean to __permanent__.
+Synchronously creates a table in your PostgreSQL database. Optionally pass in a __tablename__ (default `ts`) or a __tableschema.__ By default, Tablespoon will attempt to read the datatypes in your object. By default, Tablespoon will create a temporary table that exists only for this session. To instead create a permanent table, pass in `true` as boolean to __permanent__.
+
+To only print the `CREATE` commands, pass the boolean `false` to __skipinsert__.
 
 ````
 ts.createTable(data) // Creates a table, name defaulting to `ts`.
