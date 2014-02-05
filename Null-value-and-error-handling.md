@@ -1,4 +1,6 @@
-Tablespoon is very lenient when it comes to datasets that contain null values It also makes an effort to make it easy to find any errors in your create, insert and query statements.
+Tablespoon is very lenient when it comes to datasets that contain null values.
+
+It also makes an effort to highlight errors in your create, insert and query statements.
 
 ## Reading null values
 
