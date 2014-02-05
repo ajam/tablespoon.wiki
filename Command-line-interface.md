@@ -5,7 +5,7 @@ tablespoon  -i IN_FILE
 	    -o OUT_FILE 
 	    -q "QUERY" 
 	    -s "SCHEMA" 
-	    -m (create)
+	    -m (create|skip-insert)
 ````
 
 __Note: All commands on the database are run with `CREATE TEMP TABLE` so as not to alter your existing PostgreSQL tables.__ Only if you specify `-m create` will a table be added to your database outside of this query session. To delete a table, run `tablespoon -q "DROP TABLE <table_name>;"`
@@ -18,7 +18,7 @@ __Note: All commands on the database are run with `CREATE TEMP TABLE` so as not 
 
 Optionally:
 
-* To only print the `CREATE` commands and not the `INSERT` commands use the `-m skip-insert`.
+* To only print the `CREATE` commands and not the `INSERT` commands use `-m skip-insert`.
 * Specify an input file format or custom delimeter with `-f`. If you don't, Tablespoon will attempt to read the file extension -- supports `csv`, `json`, `tsv` and `psv` (pipe-separated values).
 * Specify a table name with `-n`. Defaults to `ts` if nothing specified.
 * Specify an output file with `-o`. If you don't, sql commands will print to the console.
