@@ -52,6 +52,7 @@ console.log(commands)
 Creates an empty table with the given data. Useful in conjunction with `insert` to make a table and then insert it with various data later.
 
 __insert__ 
+
 _.insert(dataobject, [tablename])_
 
 Inserts a data object into an existing table.
