@@ -4,6 +4,6 @@ Config options will be taken from `config.sample.json` and work out of the box w
 
 The options you can change:
 
-* `flavor:` Whether Butterknife defaults to SQLite or PostgreSQL. Set to either `sqlite` or `pgsql`.
+* `flavor:` Whether Tablespoon defaults to SQLite or PostgreSQL. Set to either `sqlite` or `pgsql`.
 * `connection:` Database connection string. The location of your PostgreSQL database. [Read more about database connections](#about-database-connections). Defaults to `pg://postgres:5432@localhost/`.
-* `db_name:` The name of the database, if none specified. Defaults to `bk`.
+* `db_name:` The name of the database, if none specified. Defaults to `ts`.
