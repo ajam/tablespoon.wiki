@@ -1,3 +1,10 @@
+* [Why would I need this?](https://github.com/ajam/tablespoon/wiki/Faq#wiki-why-would-i-need-this)
+* [How do I figure out my PostgreSQL database connection string?](https://github.com/ajam/tablespoon/wiki/Faq#https://github.com/ajam/tablespoon/wiki/Faq#wiki-how-do-i-figure-out-my-postgresql-database-connection-string)
+* [How do I convert csv, tsv or some other data format into json?](https://github.com/ajam/tablespoon/wiki/Faq#wiki-how-do-i-convert-csv-tsv-or-some-other-data-format-into-json)
+* [How do I read a JSON file into Node.js?](https://github.com/ajam/tablespoon/wiki/Faq#wiki-how-do-i-read-a-json-file-into-nodejs)
+* [How do I install PostgreSQL?](https://github.com/ajam/tablespoon/wiki/Faq#wiki-how-do-i-install-postgresql)
+* [I found a situation it doesn't support or something I'd like it to do. How can it be fixed?](https://github.com/ajam/tablespoon/wiki/Faq#wiki-i-found-a-situation-it-doesnt-support-or-something-id-like-it-to-do-how-can-it-be-fixed)
+
 ### Why would I need this?
 
 If you have a dataset in json format, Tablespoon makes it really easy to run SQL queries on it by generating the `CREATE` and `INSERT` commands for your. It also provides methods for easily querying and getting data back. 
@@ -14,7 +21,7 @@ Then specify your default connection in `config.json` to `pg://postgres:5432@loc
 
 You could also obviously set up a different user as well if you don't want to give Tablespoon root access. If you have a user called, `mike` that owns a database `tablespoon`, your connection string would be `pg://mike:5432@localhost/tablespoon`
 
-### How do I convert csv, tsv or some other data format into JSON?
+### How do I convert csv, tsv or some other data format into json?
 
 [`dsv`](https://github.com/mbostock/dsv) is a great library for doing this. If your data is in csv you can do it like this:
 
@@ -35,7 +42,7 @@ var fs  = require('fs'),
 var data = tsv.parse( fs.readFileSync('path/to/data.tsv').toString() )
 ````
 
-### How do I read a JSON file into Node.js?
+### How do I read a json file into Node.js?
 
 ````
 var fs = require('fs');
