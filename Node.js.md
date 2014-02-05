@@ -20,11 +20,9 @@ If no arguments are passed to `.pgsql()`, or if the connection defaults to `pg:/
 var ts = require('tablespoon').pgsql('pg://mike:5432@localhost/tablespoon')
 ````
 
-#### __createTable__ _.createTable(dataobject, [tablename], [tableschema], [permanent], [skipinsert])_
+#### __createTable__ _.createTable(dataobject, [tablename], [tableschema], [permanent])_
 
 Synchronously creates a table in your PostgreSQL database. Optionally pass in a __tablename__ (default `ts`) or a __tableschema.__ By default, Tablespoon will attempt to read the datatypes in your object. By default, Tablespoon will create a temporary table that exists only for this session. To instead create a permanent table, pass in `true` as boolean to __permanent__.
-
-To only print the `CREATE` commands, pass the boolean `false` to __skipinsert__.
 
 ````
 ts.createTable(data) // Creates a table, name defaulting to `ts`.
@@ -35,9 +33,11 @@ ts.createTable(data, 'cities', 'name TEXT, temp NUMERIC[], country TEXT', true) 
 ````
 
 #### __createTableCommands__ 
-###### _.createTableCommands(dataobject, [tablename], [tableschema], [permanent])_
+###### _.createTableCommands(dataobject, [tablename], [tableschema], [permanent], [skipinsert])_
 
 Returns a json object with two keys `create` and `insert` that contain the sql commands to make the table from your data. This method does not actually create your table. Useful if you find datatypes or create and insert statements tedious. Used internally by `.createTable`.
+
+To only print the `CREATE` commands, pass the boolean `false` to __skipinsert__.
 
 ````
 var commands = createTableCommands(data)
@@ -51,7 +51,7 @@ console.log(commands)
 #### __createEmptyTable__ 
 ###### _.createEmptyTable(dataobject, [tablename], [tableschema], [permanent])_
 
-Creates an empty table with the given data. Useful in conjunction with `insert` to make a table and then insert it with various data later.
+Creates an empty table with either the given schema or the inferred schema from the data. Useful in conjunction with `insert` to make a table and then insert it with various data later.
 
 __insert__ 
 
