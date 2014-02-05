@@ -2,7 +2,7 @@ To install as a Node.js module, install with
 ````
 npm install tablespoon
 ````
-To use on the command line, install with the global flag
+To use this library on the command line, you have to install it with the global flag
 
 ````
 npm install tablespoon -g
