@@ -1,13 +1,13 @@
 ````
 tablespoon  -h, --help
-            -i, --in_file IN_FILE 
-            -f, --format  (csv|json|tsv|psv|DELIMITER) 
-            -n, --name    TABLE_NAME 
-            -o, --out     OUT_FILE 
-            -q, --query   "QUERY" 
-            -s, --schema  "SCHEMA" 
-            -m, --mode    (create|skip-insert)
-            -v, --flavor  (sqlite|pgsql)
+            -i, --in_file    IN_FILE 
+            -f, --format     (csv|json|tsv|psv|DELIMITER) 
+            -n, --name       TABLE_NAME 
+            -o, --out        OUT_FILE 
+            -q, --query      "QUERY" 
+            -s, --schema     "SCHEMA" 
+            -m, --mode       (create|skip-insert)
+            -v, --flavor     (sqlite|pgsql)
             -c, --connection DATABASE_CONNECTION
 ````
 
