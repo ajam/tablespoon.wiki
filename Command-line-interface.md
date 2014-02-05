@@ -1,14 +1,19 @@
 ````
-tablespoon  -i IN_FILE 
-	    -f (csv|json|tsv|psv|DELIMITER) 
-	    -n TABLE_NAME 
-	    -o OUT_FILE 
-	    -q "QUERY" 
-	    -s "SCHEMA" 
-	    -m (create|skip-insert)
+tablespoon  -h, --help
+            -i, --in_file IN_FILE 
+	    -f, --format  (csv|json|tsv|psv|DELIMITER) 
+	    -n, --name    TABLE_NAME 
+	    -o, --out     OUT_FILE 
+	    -q, --query   "QUERY" 
+	    -s, --schema  "SCHEMA" 
+	    -m, --mode    (create|skip-insert)
+            -v, --flavor  (sqlite|pgsql)
+            -c, --connection DATABASE_CONNECTION
 ````
 
 __Note: All commands on the database are run with `CREATE TEMP TABLE` so as not to alter your existing PostgreSQL tables.__ Only if you specify `-m create` will a table be added to your database outside of this query session. To delete a table, run `tablespoon -q "DROP TABLE <table_name>;"`
+
+Defaults for `-v, --flavor` and `-c, --connection` come from `config.sample.json` or `config.json` if it exists.
 
 ### So you want to..
 
