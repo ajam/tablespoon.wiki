@@ -47,7 +47,7 @@ console.log(commands)
 ````
 
 #### __createEmptyTable__ 
-###### _.__createEmptyTable__(dataobject, [tablename], [tableschema], [permanent])_
+###### _.createEmptyTable(dataobject, [tablename], [tableschema], [permanent])_
 
 Creates an empty table with the given data. Useful in conjunction with `insert` to make a table and then insert it with various data later.
 
