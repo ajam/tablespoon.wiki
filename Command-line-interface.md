@@ -18,6 +18,7 @@ __Note: All commands on the database are run with `CREATE TEMP TABLE` so as not 
 
 Optionally:
 
+* To only print the `CREATE` commands and not the `INSERT` commands use the `-m skip-insert`.
 * Specify an input file format or custom delimeter with `-f`. If you don't, Tablespoon will attempt to read the file extension -- supports `csv`, `json`, `tsv` and `psv` (pipe-separated values).
 * Specify a table name with `-n`. Defaults to `ts` if nothing specified.
 * Specify an output file with `-o`. If you don't, sql commands will print to the console.
