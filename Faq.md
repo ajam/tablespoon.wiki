@@ -45,6 +45,6 @@ There are currently three ways (that I know of) to install PostgreSQL.
 
 Generally, it's a good idea to only use one of these methods, since mixing and matching can cause problems. Also, keep in mind that your PostgreSQL client can be a different version from your PostgreSQL server, which can cause problems if you're trying to use new features that aren't supported in older versions.
 
-### I found a situation it doesn't support. How can it be fixed?
+### I found a situation it doesn't support or something I'd like it to do. How can it be fixed?
 
 Log an issue on the [GitHub repo](https://github.com/ajam/tablespoon/issues)!
