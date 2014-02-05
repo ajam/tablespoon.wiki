@@ -3,32 +3,32 @@
 #### __sqlite__ 
 ###### _.sqlite()_
 
-Tells Butterknife you want to create an in-memory sqlite database.
+Tells Tablespoon you want to create an in-memory sqlite database.
 
 ````
-var bk = require('butterknife').sqlite()
+var ts = require('tablespoon').sqlite()
 ````
 
 #### __pgsql__ 
 ###### _.pgsql(dbConnectionString)_
 
-Connects Butterknife to your PostgreSQL database, this is the default flavor of Butterknife, which can be changed through `config.json`.
+Connects Tablespoon to your PostgreSQL database, this is the default flavor of Tablespoon, which can be changed through `config.json`.
 
 If no arguments are passed to `.pgsql()`, or if the connection defaults to `pg://postgres:5432@localhost/` and can be configured through `config.json`. [Read more about database connections](#about-database-connections).
 
 ````
-var bk = require('butterknife').pgsql('pg://mike:5432@localhost/butterknife')
+var ts = require('tablespoon').pgsql('pg://mike:5432@localhost/tablespoon')
 ````
 
 #### __createTable__ _.createTable(dataobject, [tablename], [tableschema], [permanent])_
 
-Syncronously creates a table in your PostgreSQL database. Optionally pass in a __tablename__ (default `bk`) or a __tableschema.__ By default, Butterknife will attempt to read the datatypes in your object. TODO Here's a list of supported datatypes and how they are mapped to SQL datatypes. By default, Butterknife will create a temporary table that exists only for this session. To instead create a permanent table, pass in `true` as boolean to __permanent__.
+Syncronously creates a table in your PostgreSQL database. Optionally pass in a __tablename__ (default `ts`) or a __tableschema.__ By default, Tablespoon will attempt to read the datatypes in your object. TODO Here's a list of supported datatypes and how they are mapped to SQL datatypes. By default, Tablespoon will create a temporary table that exists only for this session. To instead create a permanent table, pass in `true` as boolean to __permanent__.
 
 ````
-bk.createTable(data) // Creates a table, name defaulting to `bk`.
-bk.createTable(data, 'cities') // Creates a table named `cities`.
-bk.createTable(data, 'cities', 'name TEXT, temp NUMERIC[], country TEXT') // Creates a table named `cities` with this schema.
-bk.createTable(data, 'cities', 'name TEXT, temp NUMERIC[], country TEXT', true) // Creates a permanent table named `cities` with this schema.
+ts.createTable(data) // Creates a table, name defaulting to `ts`.
+ts.createTable(data, 'cities') // Creates a table named `cities`.
+ts.createTable(data, 'cities', 'name TEXT, temp NUMERIC[], country TEXT') // Creates a table named `cities` with this schema.
+ts.createTable(data, 'cities', 'name TEXT, temp NUMERIC[], country TEXT', true) // Creates a permanent table named `cities` with this schema.
 
 ````
 
@@ -63,7 +63,7 @@ Inserts a data object into an existing table.
 Queries the database and returns a json object with the query text and the resulting rows.
 
 ````
-bk.query('SELECT * FROM cities LIMIT 2', function(result){
+ts.query('SELECT * FROM cities LIMIT 2', function(result){
 	console.log(result)
 	/*
 	{ query: 'SELECT * FROM cities LIMIT 2',
@@ -82,7 +82,7 @@ bk.query('SELECT * FROM cities LIMIT 2', function(result){
 Same as `.query` except it returns the resulting rows one by one.
 
 ````
-bk.query.each('SELECT * FROM cities LIMIT 2', function(row){
+ts.query.each('SELECT * FROM cities LIMIT 2', function(row){
 	console.log(row)
 	/*
 	{ uid: '1', city: 'New York', temp: [Object], country: 'USA' },
@@ -101,7 +101,7 @@ var queries = [
 	'SELECT * FROM cities LIMIT 1',
 	'SELECT * FROM cities LIMIT 1 OFFSET 1',
 ]
-bk.queries(queries, function(result){
+ts.queries(queries, function(result){
 	console.log(result)
 /*	[
   {
