@@ -35,6 +35,14 @@ var fs  = require('fs'),
 var data = tsv.parse( fs.readFileSync('path/to/data.tsv').toString() )
 ````
 
+### How do I read a JSON file into Node.js?
+
+````
+var fs = require('fs');
+
+var json = JSON.parse( fs.readFileSync('path/to/data.json') )
+````
+
 ### How do I install PostgreSQL?
 
 There are currently three ways (that I know of) to install PostgreSQL. 
