@@ -1,1 +1,1 @@
-Check out the [examples directory](https://github.com/ajam/butterknife/tree/master/examples) for the latest SQLite and PostgreSQL examples!
+Check out the [examples directory](https://github.com/ajam/tablespoon/tree/master/examples) for SQLite and PostgreSQL examples!
