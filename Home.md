@@ -5,5 +5,5 @@
     * [[Command line interface]]
 * [[FAQ]]
 * [[Examples]]
-* [[Null value and error handling]]
+* [[Internals: Null value and error handling]]
 * [[Todo]]
