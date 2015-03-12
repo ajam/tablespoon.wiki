@@ -15,7 +15,7 @@ It supports SQLite for basic queries and datatypes, as well as PostgreSQL, if yo
 
 ### How do I figure out my PostgreSQL database connection string?
 
-Tablespoon defaults to the database at `pg://postgres:5432@localhost`, which gives it acess to the main database of your PostgreSQL installation. In order to better sandbox your Tablespoon projects, you might want to create a separate database called `tablespoon`. To do this, log into psql by running `psql` on the command line and run `CREATE DATABASE tablespoon`. 
+Tablespoon defaults to the database at `pg://postgres:5432@localhost`, which gives it acess to the main database of your PostgreSQL installation. In order to better sandbox your Tablespoon projects, you might want to create a separate database called `tablespoon`. To do this, log into psql by running `psql` on the command line and run `CREATE DATABASE tablespoon;`. Don't forget the `;` at the end.
 
 Then specify your default connection in `config.json` to `pg://postgres:5432@localhost/tablespoon`. To override this, you can set `ts.connection(<new_connection_string>)` when using Tablespoon through nodejs or through `-c <new_connection_string>` through the command line.
 
