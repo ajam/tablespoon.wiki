@@ -22,10 +22,10 @@ var ts = require('tablespoon').pgsql('pg://mike:5432@localhost/tablespoon')
 
 #### __createTable__ _.createTable(dataobject, [tablename], [tableschema], [permanent])_
 
-Synchronously creates a table in your PostgreSQL database. Optionally pass in a __tablename__ (default `ts`) or a __tableschema.__ By default, Tablespoon will attempt to read the datatypes in your object. By default, Tablespoon will create a temporary table that exists only for this session. To instead create a permanent table, pass in `true` as boolean to __permanent__.
+Synchronously creates a table in your PostgreSQL database. Optionally pass in a __tablename__ (default `tablespoon`) or a __tableschema.__ By default, Tablespoon will attempt to read the datatypes in your object. By default, Tablespoon will create a temporary table that exists only for this session. To instead create a permanent table, pass in `true` as boolean to __permanent__.
 
 ````
-ts.createTable(data) // Creates a table, name defaulting to `ts`.
+ts.createTable(data) // Creates a table, name defaulting to `tablespoon`.
 ts.createTable(data, 'cities') // Creates a table named `cities`.
 ts.createTable(data, 'cities', 'name TEXT, temp NUMERIC[], country TEXT') // Creates a table named `cities` with this schema.
 ts.createTable(data, 'cities', 'name TEXT, temp NUMERIC[], country TEXT', true) // Creates a permanent table named `cities` with this schema.
