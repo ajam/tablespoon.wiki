@@ -23,7 +23,7 @@ You could also obviously set up a different user as well if you don't want to gi
 
 ### How do I convert csv, tsv or some other data format into json?
 
-Check out the [indian-coean](http://github.com/mhkeller/indian-ocean) package which supports a whole bunch of data formats such as csv, tsv, json and dbf.
+Check out the [indian-ocean](http://github.com/mhkeller/indian-ocean) package which supports a whole bunch of data formats such as csv, tsv, json and dbf.
 
 If you prefer to run things yourself, [`dsv`](https://github.com/mbostock/dsv) is a great library for reading data. If your data is in csv you can do it like this:
 
