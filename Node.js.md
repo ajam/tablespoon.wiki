@@ -5,7 +5,7 @@
 
 Tells Tablespoon you want to create an in-memory sqlite database.
 
-````
+````js
 var ts = require('tablespoon').sqlite()
 ````
 
@@ -16,20 +16,18 @@ Connects Tablespoon to your PostgreSQL database, this is the default flavor of T
 
 If no arguments are passed to `.pgsql()`, or if the connection defaults to `pg://postgres:5432@localhost/` and can be configured through `config.json`. [Read more about database connections](#about-database-connections).
 
-````
+````js
 var ts = require('tablespoon').pgsql('pg://mike:5432@localhost/tablespoon')
 ````
 
-#### __createTable__ _.createTable(dataobject, [tablename], [tableschema], [permanent])_
+#### __createTable__ _.createTable(dataobject, tablename, [tableschema], [permanent])_
 
-Synchronously creates a table in your PostgreSQL database. Optionally pass in a __tablename__ (default `tablespoon`) or a __tableschema.__ By default, Tablespoon will attempt to read the datatypes in your object. By default, Tablespoon will create a temporary table that exists only for this session. To instead create a permanent table, pass in `true` as boolean to __permanent__.
+Synchronously creates a table in your PostgreSQL database with the specified __tablename__ and optionally a __tableschema.__ By default, Tablespoon will attempt to read the datatypes in your object. By default, Tablespoon will create a temporary table that exists only for this session. To instead create a permanent table, pass in `true` as boolean to __permanent__.
 
-````
-ts.createTable(data) // Creates a table, name defaulting to `tablespoon`.
+````js
 ts.createTable(data, 'cities') // Creates a table named `cities`.
 ts.createTable(data, 'cities', 'name TEXT, temp NUMERIC[], country TEXT') // Creates a table named `cities` with this schema.
 ts.createTable(data, 'cities', 'name TEXT, temp NUMERIC[], country TEXT', true) // Creates a permanent table named `cities` with this schema.
-
 ````
 
 #### __createTableCommands__ 
@@ -39,7 +37,7 @@ Returns a json object with two keys `create` and `insert` that contain the sql c
 
 To only print the `CREATE` commands, pass the boolean `false` to __skipinsert__.
 
-````
+````js
 var commands = createTableCommands(data)
 
 console.log(commands)
@@ -66,7 +64,7 @@ Inserts a data object into an existing table.
 
 Queries the database and returns a json object with the query text and the resulting rows.
 
-````
+````js
 ts.query('SELECT * FROM cities LIMIT 2', function(result){
 	console.log(result)
 	/*
@@ -85,7 +83,7 @@ ts.query('SELECT * FROM cities LIMIT 2', function(result){
 
 Same as `.query` except it returns the resulting rows one by one.
 
-````
+````js
 ts.query.each('SELECT * FROM cities LIMIT 2', function(row){
 	console.log(row)
 	/*
@@ -100,7 +98,7 @@ ts.query.each('SELECT * FROM cities LIMIT 2', function(row){
 
 Takes a list of query strings, processes them synchronously and returns them in an array of objects. Each object has the same structure as the result object from `.query`
 
-````
+````js
 var queries = [
 	'SELECT * FROM cities LIMIT 1',
 	'SELECT * FROM cities LIMIT 1 OFFSET 1',
