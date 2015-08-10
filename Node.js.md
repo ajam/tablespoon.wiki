@@ -12,9 +12,9 @@ var ts = require('tablespoon').sqlite()
 #### __pgsql__ 
 ###### _.pgsql(dbConnectionString)_
 
-Connects Tablespoon to your PostgreSQL database, this is the default flavor of Tablespoon, which can be changed through `config.json`.
+Connects Tablespoon to your PostgreSQL database, this is the default flavor of Tablespoon.
 
-If no arguments are passed to `.pgsql()`, or if the connection defaults to `pg://postgres:5432@localhost/` and can be configured through `config.json`. [Read more about database connections](#about-database-connections).
+If no arguments are passed to `.pgsql()`, the connection defaults to `pg://postgres:5432@localhost/`. [Read more about database connections](#about-database-connections).
 
 ````js
 var ts = require('tablespoon').pgsql('pg://mike:5432@localhost/tablespoon')
